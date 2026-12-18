@@ -3864,8 +3864,8 @@
     }, check: () => true
   };
   OV42.push([6382, /nullify the spell cast by your opponent, and for this turn, your opponent cannot cast spells with the same card name/i, (ab) => (ab.kind === "spell" ? Object.assign({}, ab, { unparsed: [], steps: [{ op: "r42NullifyAndLock" }] }) : ab)]);
-  OPS.r42NullifyLockRev = { run(s, ctx) { const ok = OPS.nullifyCast.run({ what: "spell" }, ctx); if (!ok) return false; if (((ctx.f.godclock && ctx.f.godclock.reversalCount) || 0) >= 4) { const cc = ABX.castCtx; const f = F(cc.side); const L = f.abxSpellLock && f.abxSpellLock.turn === B.turnCount ? f.abxSpellLock : (f.abxSpellLock = { turn: B.turnCount, names: [] }); L.names.push(cc.card.name); } return true; }, check: () => true };
-  OV42.push([6162, /nullify the spell cast by your opponent\. then, if your flags/i, (ab) => (ab.kind === "spell" ? Object.assign({}, ab, { unparsed: [], steps: [{ op: "r42NullifyLockRev" }] }) : ab) ]);
+  OPS.r42NullifyLockRev = { run(s, ctx) { const ok = s.lockOnly ? !!(ABX.castCtx && ABX.castCtx.nullified) : OPS.nullifyCast.run({ what: "spell" }, ctx); if (!ok) return false; if (((ctx.f.godclock && ctx.f.godclock.reversalCount) || 0) >= 4) { const cc = ABX.castCtx; const f = F(cc.side); const L = f.abxSpellLock && f.abxSpellLock.turn === B.turnCount ? f.abxSpellLock : (f.abxSpellLock = { turn: B.turnCount, names: [] }); L.names.push(cc.card.name); } return true; }, check: () => true };
+  OV42.push([6162, /nullify the spell cast by your opponent\. then, if your flags/i, (ab) => (ab.kind === "spell" ? Object.assign({}, ab, { unparsed: [], steps: [{ op: "nullifyCast", what: "spell" }, { op: "r42NullifyLockRev", lockOnly: true }] }) : ab) ]);  // plain nullifyCast first so responseOptions offers it
   /* ---- [r42] Katana "at end of turn destroy this card" and attack-spell fixes: #338 #3700 #272 ---- */
   OPS.r42DestroyAtEnd = { run(s, ctx) { if (!ctx.unit) return false; ctx.unit.abxDestroyAtEnd = B.turnCount; return true; }, check: () => true };
   const fte42 = ABX.fireTurnEvent;

@@ -31,6 +31,7 @@ const use = async () => { run(`battle.applyDefensiveCounterCard('opp',0,'plr',['
   setup({ hand: [6162, 46], td: "center", rev: 4 }); ok(!offered(6162), "#6162 Kronos Reverse is not an attack counter (only when the opponent casts a spell)");
   const r = await run(`(async()=>{ battle.activeSide='plr'; battle.phase='main'; return await ABX.castWindow('plr', CARD_MAP.get(8), 'spell'); })()`); await tick();
   ok(J(`!battle.opp.hand.includes(6162)`) && r === true, "#6162 still nullifies the opponent's spell in the spell window");
+  ok(J(`!!(battle.plr.abxSpellLock && battle.plr.abxSpellLock.names.includes(CARD_MAP.get(8).name))`), "#6162 with 4+ [Reversal]: opponent cannot cast the same-name spell this turn");
   // [Pay 1 life]: compare with a counter that costs no life (same attack damage)
   setup({ hand: [6047, 46], td: "center" }); await use(); const lifeCtl = J(`battle.opp.life`);
   setup({ hand: [6003, 46], td: "center" }); await use();
