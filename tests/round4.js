@@ -47,7 +47,7 @@ const settle = async () => { for (let i = 0; i < 8; i++) { await flush(); await 
   run(`fresh(); const f=battle.plr; globalThis.__cc=ALL_CARDS.filter(c=>/corrosion code/i.test(c.name)).slice(0,3).map(c=>c.id); globalThis.__other=ALL_CARDS.filter(c=>c.type==='Spell'&&!/corrosion|chaos/i.test(c.name)).slice(0,2).map(c=>c.id);
     f.deck=[__cc[0],__other[0],__cc[1],__other[1],__cc[2], 1,2,3]; globalThis.__h0=f.hand.length; globalThis.__d0=f.drop.length;
     globalThis.__u=put('plr','center', CARD_MAP.get(4080));`);
-  run(`ABX.fireEnter('plr', __u.card, 'center')`); await settle();
+  run(`ABX.fireEnter('plr', __u.card, __u)`); await settle();
   ck("look: took 2 matching cards into hand", run(`battle.plr.hand.length===__h0+2 && battle.plr.hand.slice(-2).every(id=>__cc.includes(id))`), run(`[battle.plr.hand.length-__h0]`));
   ck("look: the rest (3) went to the drop zone, deck continues", run(`battle.plr.drop.length===__d0+3 && battle.plr.deck[0]===1`), run(`[battle.plr.drop.length-__d0, battle.plr.deck.slice(0,3)]`));
 

@@ -54,7 +54,7 @@ const settle = async () => { for (let i = 0; i < 10; i++) { await flush(); await
 
   // 7. "up to one size 1 monster and up to one size 2 monster from your drop zone" (896): one of each
   run(`fresh(); const f=battle.plr; globalThis.__s1=[mk('',{size:1}).id, mk('',{size:1}).id]; globalThis.__s2=mk('',{size:2}).id; f.drop=[...__s1, __s2]; globalThis.__h0=f.hand.length; globalThis.__u=put('plr','center', CARD_MAP.get(896));`);
-  run(`ABX.fireEnter('plr', __u.card, 'center')`); await settle();
+  run(`ABX.fireEnter('plr', __u.card, __u)`); await settle();
   ck("separate picks: one size 1 + one size 2 (not two size 1)", run(`battle.plr.hand.length===__h0+2 && battle.plr.hand.includes(__s2) && __s1.filter(id=>battle.plr.hand.includes(id)).length===1`), run(`battle.plr.hand.slice(-2)`));
 
   // 8. search with two parts (4470: size 3 «Mobile Aerial Team» + «Weaponry» from deck)

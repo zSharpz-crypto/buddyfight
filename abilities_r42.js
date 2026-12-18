@@ -4596,7 +4596,7 @@
   /* ---- gain-life-on-enter cards (tests/enter_life.js): #4066 #4315 #1962; entry-by-effect tracking (unit.abxEnteredByEffect / abxEnteredBy) ---- */
   const prevFE42 = ABX.fireEnter;
   ABX.fireEnter = function (side, card, unit) {
-    if (unit && !unit.abxCalledFromHand) { const st = ABX.srcStack || []; unit.abxEnteredByEffect = st.length > 0; unit.abxEnteredBy = st.length ? st[st.length - 1] : null; }
+    if (unit && typeof unit === "object" && !unit.abxCalledFromHand) { const st = ABX.srcStack || []; unit.abxEnteredByEffect = st.length > 0; unit.abxEnteredBy = st.length ? st[st.length - 1] : null; }
     return prevFE42.apply(this, arguments);
   };
   OPS.r42LifePer = {
