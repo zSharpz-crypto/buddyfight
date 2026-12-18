@@ -1278,6 +1278,8 @@
     if (m) return { ok: true, text: t, destroyDropToSoul: m[1] };
     m = /^nullify the \[?lifelink\]? of up to one .+? on your field\.?\s*then,?\s*(put (?:it|this card) on top of .+)$/i.exec(t);
     if (m) { const inner = cpPrev2.call(this, m[1]); if (inner && inner.ok) return Object.assign({}, inner, { text: t, nullLL: true }); }
+    // the cost splitter can cut #6504's line at the period, leaving the nullify half on its own; the "put it on top" half is parsed separately
+    if (/^nullify the \[?lifelink\]? of up to one .+? on your field$/i.test(t)) return { ok: true, text: t, nullLL: true };
     return cpPrev2.apply(this, arguments);
   };
   if (ABX.resetCaches) ABX.resetCaches();
