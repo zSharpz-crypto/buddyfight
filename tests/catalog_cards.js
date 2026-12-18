@@ -11,7 +11,7 @@ const ck = (n, ok, extra) => { ok ? pass++ : fail++; console.log(ok ? "PASS" : "
   globalThis.mk=function(type,extra){ const id=++__n; const c=Object.assign({id,name:'B'+id,type,skill:'',cost:'',attrs:[],worlds:[],world:'Dragon World',img:'',size:1,power:5000,defense:5000,crit:1},extra||{}); CARD_MAP.set(id,c); return c; };
   globalThis.unit=function(side,pos){ const c=mk('Monster'); const u={card:c,rested:false,attacksLeft:1,soul:[],tempPower:0,tempDef:0,tempCrit:0}; battle.getFighter(side).monsters[pos]=u; return u; };
   globalThis.callTo=function(pos){ fresh(); const f=battle.plr; f.gauge=[1,2,3,4,5]; globalThis.__victim=unit('opp','left'); f.hand=[2920]; battle.completeMonsterCall('plr',pos,0,false); };`);
-  run(`callTo('center');`); await flush();
+  run(`callTo('center');`); await settle();  // the enter trigger resolves over several ticks
   ck("#2920 called to center destroys an opponent monster", run(`battle.plr.monsters.center && battle.plr.monsters.center.card.id===2920 && !battle.opp.monsters.left`), run(`[!!battle.plr.monsters.center, !!battle.opp.monsters.left]`));
   run(`callTo('right');`); await flush();
   ck("#2920 called to right does NOT destroy", run(`battle.plr.monsters.right && battle.plr.monsters.right.card.id===2920 && !!battle.opp.monsters.left`), run(`[!!battle.plr.monsters.right, !!battle.opp.monsters.left]`));
