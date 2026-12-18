@@ -65,7 +65,7 @@ const wait = (ms) => new Promise(r => setTimeout(r, ms));
   console.log("=== real battle flow ===");
   const settle = async () => { for (let i = 0; i < 40; i++) { env.flush(); await wait(3); } };
   const J = (c) => JSON.parse(env.run(`JSON.stringify(${c})`));
-  env.run(`{battle.start("hotseat", generateFlagDeck(969,"Dragon Ein",6526,false), generateFlagDeck(447,"Opp",571,false)); battle.renderBattle=function(){}; ABX.fast=true; ABX.autoPlay=false; ABX.hooks.confirm=()=>true; ABX.hooks.pickOption=()=>0; ABX.hooks.pickCards=null;
+  env.run(`{battle.start("hotseat", generateFlagDeck(969,"Dragon Ein",6526,false), generateFlagDeck(447,"Opp",571,false)); battle.renderBattle=function(){}; ABX.fast=true; ABX.autoPlay=false; ABX.hooks.confirm=()=>true; ABX.hooks.pickOption=()=>0; ABX.hooks.pickCards=null; ABX.ui.pickCards=async()=>[0];  /* the human picks the first Aqulta Gwaneff offered */
     const mk=(i)=>({card:CARD_MAP.get(i),rested:false,attacksLeft:1,soul:[],tempPower:0,tempDef:0,tempCrit:0});
     ['left','center','right'].forEach(p=>{battle.plr.monsters[p]=null;battle.opp.monsters[p]=null;});
     battle.plr.setSpells=[Object.assign({},CARD_MAP.get(941),{soul:[6526]})]; battle.plr.item=mk(942);
