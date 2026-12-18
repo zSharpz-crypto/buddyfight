@@ -454,3 +454,10 @@ New events: draw, handUp, enterFromDrop (zone-diff in zoneEvents); `ABX.fire42` 
 - Extra turn ("after this turn you get another turn"): verified through the real End Turn flow in hotseat and vs-bot (tests/extra_turn.js) - it works. #6402 "during your next turn you do not proceed to main phase" was unimplemented: the extra turn now goes straight to the Attack Phase (game.js startTurn + ABX.skipMainPhase). Human players only; a bot with this effect still gets a normal main phase.
 
 - Collabs: Conan #5201 reorder the top 3 of the opponent deck; Medabots #6259 look at top six, take a Hardness Ten/Hit Seller, rest to bottom (order chosen by humans); #6268 return up to five different-name cards from drop, shuffle, draw if five. Human prompts untested; auto-play keeps order. Test: tests/collab_b.js.
+
+## Audit 2026-12-18 (full test run, 13 failing tests -> 1)
+- [x] round4 / round5 crashed: tests passed 'center' as the unit to ABX.fireEnter; tests fixed and the r42 fireEnter wrapper now ignores a non-object unit.
+- [x] #6162 Kronos Reverse was never offered in the spell window (responseOptions only sees a plain `nullifyCast` step). Override now runs `nullifyCast` then a lock-only `r42NullifyLockRev`. Test: tests/time_dragon_counter.js (now also checks the 4+ [Reversal] spell lock).
+- [x] #6504 cost line: the "Nullify the [Lifelink] of up to one X on your field" half parses (abilities_r41.js parseCostPart). Test: tests/duel_sieger.js.
+- [x] Stale tests, the cards work: soulguard_default_soul (#1492 #2300 #4805 #6027 now pay their drop-zone soul cost), dead_batch2 (#2129 uses r42ModeFrom), dead_batch_b (#80 test used #23 whose draw is conditional), batch_a (#329 test picked a Demon Way spell without [Set]), reb_azi_dahaka (#6526 test never answered the human's sword pick), catalog_cards (#2920 read the board before the trigger resolved).
+- [ ] tests/catalog.js: 2,424 cards with skill text still have no keyword tag in card_catalog.js.
