@@ -57,7 +57,7 @@ globalThis.go=(id,k,ev,unit,opts)=>ABX.runAbility('plr',card(id),ab(id,k,ev),uni
   ck("6223: Gaigrander card from top 5 to hand, rest to bottom", val(`return battle.plr.hand.includes(gg.id)&&battle.plr.deck.length===6&&battle.plr.deck[0]===25`), val(`return [gg&&gg.id,battle.plr.hand,battle.plr.deck]`));
   ck("6216: Ride is a counter act (transformSelf)", val(`const a=ab(6216,'act'); return !!a&&a.steps[0].op==='transformSelf'&&a.tags.includes('counter')`));
   run(`fresh(); globalThis.tr=window.BUDDYFIGHT_CARDS.find(c=>c.type==='Monster'&&c.tr&&!c.cost||false); `);
-  ck("2129: leave -> transformFrom hand (free)", val(`const a=ab(2129,'triggered','leave'); return a.steps[0].op==='transformFrom'&&a.steps[0].free===true`));
+  ck("2129: leave -> [Transform]/[Ride] from hand (free)", val(`const a=ab(2129,'triggered','leave'); return (a.steps[0].op==='transformFrom'||a.steps[0].op==='r42ModeFrom')&&a.steps[0].free===true`));  // r42ModeFrom also covers [Ride]; behaviour tested in tests/hero_e.js
   run(`fresh(); battle.plr.setSpells=[card(5368)]; battle.plr.deck=[21,22]; globalThis.g0=battle.plr.gauge.length; globalThis.l0=battle.plr.life; go(5368,'triggered','otherEnter',mk(5368),{event:{name:'otherEnter',unit:mk(1)}})`); await settle();
   ck("5368: gauge +1 and life +1", val(`return battle.plr.gauge.length===g0+1&&battle.plr.life===l0+1`), val(`return [battle.plr.gauge.length-g0,battle.plr.life-l0]`));
   run(`fresh(); battle.phase='final'; battle.activeSide='plr'; battle.plr.monsters.center=mk(5702); globalThis.imp=window.BUDDYFIGHT_CARDS.find(c=>c.type==='Impact'); ABX.fireCast('plr',imp)`); await settle();
