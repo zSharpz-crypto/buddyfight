@@ -47,7 +47,7 @@ globalThis.go=(id,k,ev,unit,opts)=>ABX.core.runAbility('plr',card(id),ab(id,k,ev
   run(`ABX.ui.pickOption=__po; ABX.autoPlay=true`);
   run(`fresh(); globalThis.u3=mk(3289); battle.plr.monsters.center=u3; battle.plr.drop=[21,22]; go(3289,'triggered','phaseStart',u3)`); await settle();
   ck("3289: drop card goes into soul (auto)", val(`return u3.soul.length===1&&battle.plr.drop.length===1`), val(`return [u3.soul,battle.plr.drop]`));
-  run(`fresh(); globalThis.sp=window.BUDDYFIGHT_CARDS.find(c=>c.type==='Spell'&&ABX.get(c).abilities.some(a=>a.kind==='spell'&&JSON.stringify(a.steps).includes('"draw"')&&!JSON.stringify(a.steps).includes('r40'))); battle.plr.deck=[sp.id,21,22]; battle.plr.hand=[]; go(80,'triggered','enter')`); await settle();
+  run(`fresh(); globalThis.sp=CARD_MAP.get(702); battle.plr.deck=[sp.id,21,22]; battle.plr.hand=[]; go(80,'triggered','enter')`); await settle();  // #702 Buddy Help: "Draw two cards." (unconditional)
   ck("80: revealed spell is cast free (goes to drop)", val(`return battle.plr.drop.includes(sp.id)&&battle.plr.hand.length>0`), val(`return [sp&&sp.id,battle.plr.drop,battle.plr.deck.length]`));
   run(`fresh(); globalThis.mn=window.BUDDYFIGHT_CARDS.find(c=>c.type==='Monster').id; battle.plr.deck=[mn,21]; go(80,'triggered','enter')`); await settle();
   ck("80: non-spell goes to bottom", val(`return battle.plr.deck[battle.plr.deck.length-1]===mn`));
